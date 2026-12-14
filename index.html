@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPOnline — Citizen e-Governance Portal (G2C Prototype)</title>
+  <meta name="description" content="Self-contained Government-to-Citizen (G2C) & Government-to-Government (G2G) e-Governance portal prototype for Madhya Pradesh with Samagra DigiLocker Vault, Bilingual English/Hindi UI, GIGW accessibility, QR Digital Certificates, CM Helpline 181, and Two-Tier Officer Analytics." />
+  <meta property="og:title" content="MPOnline — Citizen e-Governance Portal (G2C Prototype)" />
+  <meta property="og:description" content="Static GitHub Pages compatible MPOnline e-Governance Portal with Citizen Services, Samagra Vault, 4-stage Application Tracker, CM Helpline 181, and Two-Tier Officer Admin Panel." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToMain">Skip to Main Content</a>
+
+  <!-- GIGW Top Utility & Accessibility Bar -->
+  <div class="gigw-bar" role="region" aria-label="GIGW Accessibility and Language Controls">
+    <div class="container gigw-inner">
+      <div class="gigw-left">
+        <span data-i18n="govtTag">Government of Madhya Pradesh | Citizen e-Governance Portal</span>
+        <a href="#main-content" data-i18n="skipToMain">Skip to Main Content</a>
+      </div>
+      <div class="gigw-controls">
+        <div class="utility-group" role="group" aria-label="Font Size Controls">
+          <button type="button" class="utility-btn" id="fontDecBtn" title="Decrease font size" aria-label="Decrease font size">A-</button>
+          <button type="button" class="utility-btn active" id="fontResetBtn" title="Default font size" aria-label="Default font size">A</button>
+          <button type="button" class="utility-btn" id="fontIncBtn" title="Increase font size" aria-label="Increase font size">A+</button>
+        </div>
+        <button type="button" class="utility-btn utility-standalone" id="contrastToggleBtn" aria-pressed="false" title="Toggle GIGW High Contrast Mode">
+          <span aria-hidden="true">&#9681;</span>
+          <span data-i18n="contrastBtn">High Contrast</span>
+        </button>
+        <div class="utility-group" role="group" aria-label="Language Selector">
+          <button type="button" class="utility-btn active" id="langEnBtn" aria-pressed="true">English</button>
+          <button type="button" class="utility-btn" id="langHiBtn" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Portal Header -->
+  <header class="portal-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <div class="emblem-box" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" stroke="#0B2F5B" stroke-width="2.5" fill="#F4F6F9"/>
+            <circle cx="32" cy="32" r="22" stroke="#E65100" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <path d="M32 13L35.5 22H28.5L32 13Z" fill="#0B2F5B"/>
+            <rect x="21" y="24" width="22" height="16" rx="2" fill="#154C8C"/>
+            <path d="M25 29H39M25 33H39M25 37H34" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 44H46" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>
+            <text x="32" y="53" text-anchor="middle" font-size="7" font-weight="bold" fill="#0B2F5B">MP-G2C</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="portalTitle">MPOnline — Citizen e-Governance Portal (G2C Prototype)</h1>
+          <p data-i18n="portalSubtitle">Department of Science &amp; Technology, Govt. of Madhya Pradesh (Academic Prototype)</p>
+        </div>
+      </div>
+      <div class="header-seal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 5V11C4 16.25 7.4 21.05 12 22.5C16.6 21.05 20 16.25 20 11V5L12 2Z" stroke="#E65100" stroke-width="2" fill="#FFF4EC"/>
+          <path d="M9 12L11 14L15 10" stroke="#0B2F5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="sealText">GIGW &amp; Digital India Compliant</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Citizen Notice Ticker -->
+  <div class="ticker-wrap" role="region" aria-label="Latest Citizen Notices">
+    <div class="container ticker-inner">
+      <div class="ticker-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="tickerBadge">UPDATES</span>
+      </div>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Primary Navigation Bar -->
+  <nav class="main-nav" aria-label="Primary Portal Navigation">
+    <div class="container nav-scroll">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-services" aria-controls="panel-services" aria-selected="true" data-tab="services">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="navServices">Citizen Services</span>
+        </button>
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" data-tab="vault">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="3" stroke="currentColor" stroke-width="2"/><path d="M7.5 17.5c1.1-1.6 2.7-2.5 4.5-2.5s3.4.9 4.5 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span data-i18n="navVault">Samagra Vault</span>
+        </button>
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-track" aria-controls="panel-track" aria-selected="false" data-tab="track">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span data-i18n="navTrack">Track Status</span>
+        </button>
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-grievance" aria-controls="panel-grievance" aria-selected="false" data-tab="grievance">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span data-i18n="navGrievance">Grievance / 181</span>
+        </button>
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" data-tab="info">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 10V16M12 7.5H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span data-i18n="navInfo">e-Governance Info</span>
+        </button>
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="navAdmin">Officer Portal</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Viewport -->
+  <main id="main-content" class="container">
+
+    <!-- PANEL 1: CITIZEN SERVICES DIRECTORY -->
+    <section id="panel-services" class="tab-panel active" role="tabpanel" aria-labelledby="tab-services">
+      <div class="stats-strip" aria-label="Live Portal Statistics">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statTotalLabel">Applications Processed</span>
+          <span class="stat-value tabular" id="statTotalApps">4</span>
+          <span class="stat-sub" data-i18n="statTotalSub">Live Registry Count</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statServicesLabel">Active e-District Services</span>
+          <span class="stat-value tabular">6</span>
+          <span class="stat-sub" data-i18n="statServicesSub">G2C Statutory Certificates</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statSlaLabel">Average SLA</span>
+          <span class="stat-value tabular" data-i18n="statSlaValue">7 Days</span>
+          <span class="stat-sub" data-i18n="statSlaSub">MP Public Service Guarantee</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statVaultLabel">Samagra Vault Status</span>
+          <span class="stat-value" id="statVaultStatus" data-i18n="statVaultNotLinked">Not Linked</span>
+          <span class="stat-sub" data-i18n="statVaultSub">DigiLocker Auto-Fill</span>
+        </div>
+      </div>
+
+      <div id="activeVaultBanner" class="vault-active-banner" style="display:none;"></div>
+
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="servicesHeading">Online Citizen Services Directory</h2>
+          <p data-i18n="servicesSubheading">Browse Madhya Pradesh e-District &amp; Samagra services below. Apply directly or link your Samagra ID first to auto-fill verified documents.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="jumpToVaultBtn" data-i18n="openVaultBtn">Open Samagra Vault</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- PANEL 2: SAMAGRA & DIGILOCKER CITIZEN VAULT -->
+    <section id="panel-vault" class="tab-panel" role="tabpanel" aria-labelledby="tab-vault">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="vaultHeading">Samagra &amp; DigiLocker Citizen Vault</h2>
+          <p data-i18n="vaultSubheading">Enter your 9-digit Madhya Pradesh Samagra Member ID to fetch verified profile details and pre-attach DigiLocker documents into any application.</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <form id="vaultForm" class="search-row" novalidate>
+          <label for="vaultInput" class="sr-only" data-i18n="vaultInputLabel">9-Digit Samagra ID</label>
+          <input type="text" id="vaultInput" class="mono" inputmode="numeric" maxlength="9" placeholder="Enter 9-digit Samagra ID (e.g. 104829104)" autocomplete="off" />
+          <button type="submit" class="btn btn-primary" data-i18n="vaultFetchBtn">Fetch Profile &amp; Docs</button>
+        </form>
+        <div class="sample-chips">
+          <span class="sample-label" data-i18n="vaultSampleLabel">Demo Samagra IDs:</span>
+          <button type="button" class="chip-btn vault-demo-chip" data-samagra="104829104">104829104 &middot; Aarav Deshmukh (Chhindwara)</button>
+          <button type="button" class="chip-btn vault-demo-chip" data-samagra="209384712">209384712 &middot; Priya Tiwari (Bhopal)</button>
+        </div>
+      </div>
+
+      <div id="vaultResultArea"></div>
+    </section>
+
+    <!-- PANEL 3: 4-STAGE APPLICATION TRACKER & QR CERTIFICATE -->
+    <section id="panel-track" class="tab-panel" role="tabpanel" aria-labelledby="tab-track">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="trackHeading">Track Application Status</h2>
+          <p data-i18n="trackSubheading">Enter your Application ID (e.g., MP20261001) to view real-time G2G workflow progress and print QR-verified digital certificates.</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <form id="trackForm" class="search-row" novalidate>
+          <label for="trackInput" class="sr-only" data-i18n="trackInputLabel">Application ID</label>
+          <input type="text" id="trackInput" class="mono" placeholder="Enter Application ID (e.g. MP20261001)" autocomplete="off" />
+          <button type="submit" class="btn btn-navy" data-i18n="trackBtn">Check Status</button>
+        </form>
+        <div class="sample-chips" id="sampleChipsContainer"></div>
+      </div>
+
+      <div id="trackResultArea"></div>
+    </section>
+
+    <!-- PANEL 4: CITIZEN GRIEVANCE REDRESSAL (CM HELPLINE 181 STYLE) -->
+    <section id="panel-grievance" class="tab-panel" role="tabpanel" aria-labelledby="tab-grievance">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="grievanceHeading">Citizen Grievance Redressal (CM Helpline 181)</h2>
+          <p data-i18n="grievanceSubheading">Report SLA delays, document scrutiny issues, or public service complaints linked to an Application ID and track resolution tickets.</p>
+        </div>
+      </div>
+
+      <div class="two-col-split">
+        <article class="panel-card">
+          <h3 class="card-heading" data-i18n="grievanceFormTitle">Register New 181 Grievance Ticket</h3>
+          <form id="grievanceForm" novalidate>
+            <div class="form-grid single-col">
+              <div class="form-group">
+                <label for="grvAppId"><span data-i18n="grvAppIdLabel">Linked Application ID</span> <span class="req-star">*</span></label>
+                <input type="text" id="grvAppId" class="mono" placeholder="e.g. MP20261002" autocomplete="off" />
+                <div class="field-error" id="errGrvAppId"></div>
+              </div>
+              <div class="form-group">
+                <label for="grvName"><span data-i18n="grvNameLabel">Citizen Full Name</span> <span class="req-star">*</span></label>
+                <input type="text" id="grvName" placeholder="e.g. Ananya Sharma" />
+                <div class="field-error" id="errGrvName"></div>
+              </div>
+              <div class="form-group">
+                <label for="grvMobile"><span data-i18n="grvMobileLabel">Mobile Number (10 Digits)</span> <span class="req-star">*</span></label>
+                <input type="tel" id="grvMobile" class="mono" inputmode="numeric" maxlength="10" placeholder="9876543210" />
+                <div class="field-error" id="errGrvMobile"></div>
+              </div>
+              <div class="form-group">
+                <label for="grvCategory"><span data-i18n="grvCategoryLabel">Complaint Category</span> <span class="req-star">*</span></label>
+                <select id="grvCategory">
+                  <option value="" data-i18n="grvSelectCat">-- Select Category --</option>
+                  <option value="SLA Delay Beyond Due Date" data-i18n="grvCatDelay">SLA Delay Beyond Due Date</option>
+                  <option value="Document / Scrutiny Query" data-i18n="grvCatDoc">Document / Scrutiny Query</option>
+                  <option value="Kiosk Fee / Staff Issue" data-i18n="grvCatKiosk">Kiosk Fee / Staff Issue</option>
+                  <option value="Certificate Correction Request" data-i18n="grvCatCorr">Certificate Correction Request</option>
+                </select>
+                <div class="field-error" id="errGrvCategory"></div>
+              </div>
+              <div class="form-group">
+                <label for="grvDesc"><span data-i18n="grvDescLabel">Complaint Details</span> <span class="req-star">*</span></label>
+                <textarea id="grvDesc" placeholder="Describe the delay or issue in detail..."></textarea>
+                <div class="field-error" id="errGrvDesc"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:12px;" data-i18n="grvSubmitBtn">Submit 181 Grievance Ticket</button>
+          </form>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head-row">
+            <h3 class="card-heading" data-i18n="grievanceListTitle">Registered Grievance Tickets</h3>
+            <span class="mono muted-meta" id="grvCountBadge">1</span>
+          </div>
+          <div id="grievanceListArea" class="stack-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 5: E-GOVERNANCE FRAMEWORK & PORTAL AUDIT -->
+    <section id="panel-info" class="tab-panel" role="tabpanel" aria-labelledby="tab-info">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="infoHeading">e-Governance Framework &amp; Portal Audit</h2>
+          <p data-i18n="infoSubheading">Academic architecture mapping National e-Governance Plan (NeGP), SMART Governance, and GIGW standards to this MPOnline G2C/G2G prototype.</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="panel-card">
+          <h3 class="card-heading" data-i18n="modelsTitle">1. Core e-Governance Interaction Models</h3>
+          <p class="body-muted" data-i18n="modelsIntro">This portal implements both citizen-facing and inter-departmental digital workflows:</p>
+          <ul class="clean-list">
+            <li data-i18n="modelG2C"><strong>G2C (Government-to-Citizen):</strong> Citizens link Samagra/DigiLocker profiles, apply for 6 statutory services, track live 4-stage status, download QR-verified certificates, and file CM Helpline 181 grievances.</li>
+            <li data-i18n="modelG2G"><strong>G2G (Government-to-Government):</strong> Enforces two-tier role hierarchy where Kiosk Operators scrutinize and forward requests, while Tehsildars issue final digital approvals, rejections, and grievance resolutions.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card">
+          <h3 class="card-heading" data-i18n="negpTitle">2. NeGP, e-District MMP &amp; GIGW Standards</h3>
+          <ul class="clean-list">
+            <li data-i18n="negpItem1"><strong>e-District Mission Mode Project:</strong> Digitizes high-volume certificates (Domicile, Income, Caste, Birth/Death, Samagra, EWS) aligned with MP Public Services Guarantee Act SLAs.</li>
+            <li data-i18n="negpItem2"><strong>GIGW Accessibility Compliance:</strong> Implements Skip-to-Main-Content, A-/A/A+ font scaling, High-Contrast mode, live English/हिन्दी translation, and 44px mobile touch targets.</li>
+            <li data-i18n="negpItem3"><strong>Static Modular Architecture:</strong> Built with semantic HTML5, CSS3 Grid/Flexbox, and modular Vanilla JS + LocalStorage for zero-server GitHub Pages deployment.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="panel-card">
+        <h3 class="card-heading" data-i18n="smartTitle">3. SMART Governance Principles Implementation</h3>
+        <div class="smart-grid">
+          <div class="smart-card">
+            <div class="smart-letter">S</div>
+            <h4 data-i18n="smartS">Simple</h4>
+            <p data-i18n="smartSDesc">Samagra auto-fill and bilingual forms reduce citizen typing effort and application errors.</p>
+          </div>
+          <div class="smart-card">
+            <div class="smart-letter">M</div>
+            <h4 data-i18n="smartM">Moral</h4>
+            <p data-i18n="smartMDesc">Published statutory fees (₹20–₹40) and CM Helpline 181 escalation prevent overcharging.</p>
+          </div>
+          <div class="smart-card">
+            <div class="smart-letter">A</div>
+            <h4 data-i18n="smartA">Accountable</h4>
+            <p data-i18n="smartADesc">Every G2G action records role-tagged timestamps in the immutable System Audit Log.</p>
+          </div>
+          <div class="smart-card">
+            <div class="smart-letter">R</div>
+            <h4 data-i18n="smartR">Responsive</h4>
+            <p data-i18n="smartRDesc">SLA tracking, district analytics, and grievance tickets ensure timely service delivery.</p>
+          </div>
+          <div class="smart-card">
+            <div class="smart-letter">T</div>
+            <h4 data-i18n="smartT">Transparent</h4>
+            <p data-i18n="smartTDesc">4-stage progress stepper and offline-scannable QR digital certificates ensure open trust.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel-card">
+        <h3 class="card-heading" data-i18n="archTitle">4. Two-Tier G2C &amp; G2G Workflow Architecture</h3>
+        <div class="arch-diagram">
+          <svg viewBox="0 0 880 175" width="100%" style="min-width:650px; height:auto; display:block;" role="img" aria-label="G2C and Two-Tier G2G Workflow Diagram">
+            <rect x="10" y="32" width="180" height="100" rx="8" fill="#FFFFFF" stroke="#154C8C" stroke-width="2"/>
+            <text x="100" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#0B2F5B">1. Citizen + Vault (G2C)</text>
+            <text x="100" y="85" text-anchor="middle" font-size="11" fill="#475569">Samagra Auto-Fill &amp; Submit</text>
+            <text x="100" y="105" text-anchor="middle" font-size="11" fill="#E65100" font-weight="bold">ID: MP2026XXXX</text>
+
+            <path d="M193 82H230" stroke="#0B2F5B" stroke-width="2.5" marker-end="url(#archArrow)"/>
+
+            <rect x="235" y="32" width="185" height="100" rx="8" fill="#EFF6FF" stroke="#154C8C" stroke-width="2"/>
+            <text x="327" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#0B2F5B">2. Kiosk Operator (1111)</text>
+            <text x="327" y="85" text-anchor="middle" font-size="11" fill="#475569">Initial Scrutiny &amp; Forward</text>
+            <text x="327" y="105" text-anchor="middle" font-size="11" fill="#154C8C" font-weight="bold">Audit Log Recorded</text>
+
+            <path d="M423 82H460" stroke="#0B2F5B" stroke-width="2.5" marker-end="url(#archArrow)"/>
+
+            <rect x="465" y="32" width="185" height="100" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+            <text x="557" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#7C2D12">3. Tehsildar (2222)</text>
+            <text x="557" y="85" text-anchor="middle" font-size="11" fill="#475569">Approve / Reject / 181</text>
+            <text x="557" y="105" text-anchor="middle" font-size="11" fill="#B45309" font-weight="bold">Digital Seal &amp; Hash</text>
+
+            <path d="M653 82H690" stroke="#0B2F5B" stroke-width="2.5" marker-end="url(#archArrow)"/>
+
+            <rect x="695" y="32" width="175" height="100" rx="8" fill="#ECFDF3" stroke="#15803D" stroke-width="2"/>
+            <text x="782" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532D">4. QR Certificate</text>
+            <text x="782" y="85" text-anchor="middle" font-size="11" fill="#475569">Live Tracker &amp; Print</text>
+            <text x="782" y="105" text-anchor="middle" font-size="11" fill="#15803D" font-weight="bold">Offline QR Matrix</text>
+
+            <defs>
+              <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2F5B"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- PANEL 6: TWO-TIER OFFICER & KIOSK ADMIN PORTAL -->
+    <section id="panel-admin" class="tab-panel" role="tabpanel" aria-labelledby="tab-admin">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="adminHeading">Two-Tier Kiosk &amp; Officer Portal (G2G)</h2>
+          <p data-i18n="adminSubheading">Role-based administrative console for Kiosk Operators (scrutiny &amp; forwarding) and Tehsildars (final approval, rejection, SLA analytics &amp; 181 grievances).</p>
+        </div>
+      </div>
+
+      <!-- Two-Tier PIN Authentication Gate -->
+      <div id="adminPinGate" class="pin-gate">
+        <h3 class="card-heading" data-i18n="pinTitle">Two-Tier G2G Officer Authentication</h3>
+        <p class="body-muted" data-i18n="pinDesc">Select your G2G Role or enter the corresponding evaluation PIN to unlock role-scoped permissions.</p>
+
+        <div class="role-cards-hint">
+          <button type="button" class="role-quick-btn" data-pin="1111">
+            <strong data-i18n="roleKioskTitle">Kiosk Operator</strong>
+            <span class="mono">PIN: 1111</span>
+            <small data-i18n="roleKioskDesc">Scrutinize &amp; Forward only</small>
+          </button>
+          <button type="button" class="role-quick-btn" data-pin="2222">
+            <strong data-i18n="roleTehsildarTitle">Tehsildar / Officer</strong>
+            <span class="mono">PIN: 2222</span>
+            <small data-i18n="roleTehsildarDesc">Full Approve / Reject / 181</small>
+          </button>
+        </div>
+
+        <form id="pinForm" novalidate>
+          <div class="form-group">
+            <label for="pinInput" data-i18n="pinLabel">Officer Security PIN</label>
+            <input type="password" id="pinInput" class="mono" inputmode="numeric" maxlength="6" placeholder="1111 or 2222" autocomplete="off" />
+            <div class="field-error" id="pinError"></div>
+          </div>
+          <button type="submit" class="btn btn-navy btn-full" style="margin-top:8px;" data-i18n="pinUnlockBtn">Authenticate &amp; Unlock</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Officer Dashboard -->
+      <div id="adminDashboard" style="display:none;">
+        <div class="role-banner" id="activeRoleBanner"></div>
+
+        <!-- District & SLA Analytics Dashboard -->
+        <div class="stats-strip" id="adminStatsStrip"></div>
+
+        <div class="analytics-grid">
+          <article class="panel-card">
+            <h3 class="card-heading" data-i18n="chartDistrictTitle">District-Wise Application Volume</h3>
+            <div id="districtChartContainer"></div>
+          </article>
+          <article class="panel-card">
+            <h3 class="card-heading" data-i18n="chartStageTitle">Workflow Stage Distribution</h3>
+            <div id="stageChartContainer"></div>
+          </article>
+        </div>
+
+        <!-- Applications Queue Table -->
+        <div class="panel-card">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <label for="adminSearch" class="sr-only">Search applications</label>
+              <input type="search" id="adminSearch" placeholder="Search by ID, Applicant Name, or Service..." />
+              <label for="adminStatusFilter" class="sr-only">Filter by Status</label>
+              <select id="adminStatusFilter">
+                <option value="ALL" data-i18n="filterAllStatus">All Statuses</option>
+                <option value="Pending Kiosk Scrutiny" data-i18n="statusPending">Pending Kiosk Scrutiny</option>
+                <option value="Under Tehsildar Verification" data-i18n="statusVerification">Under Tehsildar Verification</option>
+                <option value="Approved" data-i18n="statusApproved">Approved</option>
+                <option value="Rejected" data-i18n="statusRejected">Rejected</option>
+              </select>
+              <label for="adminDistrictFilter" class="sr-only">Filter by District</label>
+              <select id="adminDistrictFilter">
+                <option value="ALL" data-i18n="filterAllDistricts">All Districts</option>
+                <option value="Chhindwara">Chhindwara</option>
+                <option value="Bhopal">Bhopal</option>
+                <option value="Indore">Indore</option>
+                <option value="Jabalpur">Jabalpur</option>
+                <option value="Gwalior">Gwalior</option>
+                <option value="Ujjain">Ujjain</option>
+                <option value="Sagar">Sagar</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-danger" id="resetDemoBtn" data-i18n="resetDemoBtn">Reset Demo Data</button>
+              <button type="button" class="btn btn-outline" id="lockAdminBtn" data-i18n="lockBtn">Logout / Lock</button>
+            </div>
+          </div>
+
+          <div id="resetConfirmBar" class="reset-confirm-bar" style="display:none;">
+            <span data-i18n="resetConfirmText">Restore the 4 default applications, sample grievance, and clear custom submissions?</span>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-danger" id="confirmResetBtn" data-i18n="confirmResetBtn">Yes, Reset Data</button>
+              <button type="button" class="btn btn-outline" id="cancelResetBtn" data-i18n="cancelBtn">Cancel</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thAppId">App ID &amp; Date</th>
+                  <th data-i18n="thApplicant">Applicant &amp; Mobile</th>
+                  <th data-i18n="thService">Service &amp; District</th>
+                  <th data-i18n="thCurrentStatus">Current Status</th>
+                  <th data-i18n="thOfficerAction">Role-Scoped G2G Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Officer Grievance 181 Resolution Queue -->
+        <article class="panel-card">
+          <div class="card-head-row">
+            <h3 class="card-heading" data-i18n="adminGrvHeading">CM Helpline 181 Grievance Queue</h3>
+            <span class="mono muted-meta" id="adminGrvRoleNote"></span>
+          </div>
+          <div id="adminGrievanceBody"></div>
+        </article>
+
+        <!-- Collapsible System Audit Log -->
+        <article class="panel-card">
+          <div class="card-head-row">
+            <h3 class="card-heading" data-i18n="auditLogHeading">Live System Audit Log (G2C / G2G Trail)</h3>
+            <button type="button" class="btn btn-outline" id="toggleAuditBtn" aria-expanded="false" data-i18n="showAuditBtn">Show Audit Log</button>
+          </div>
+          <div id="auditLogCollapse" style="display:none; margin-top:14px;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thAuditTime">Timestamp</th>
+                    <th data-i18n="thAuditActor">Actor / Role</th>
+                    <th data-i18n="thAuditAction">Action &amp; Reference</th>
+                  </tr>
+                </thead>
+                <tbody id="auditLogTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official Academic Footer -->
+  <footer class="portal-footer">
+    <div class="container footer-inner">
+      <div class="footer-academic" data-i18n="footerLine1">
+        Submitted as E-Governance Mini Project | Diploma in Computer Science &amp; Engineering (CSE — 5th Semester)
+      </div>
+      <div class="footer-sub" data-i18n="footerLine2">
+        Developed by: Girish Mohve (Roll No: 24023C04017) &amp; Tusharika Amrawanshi (Roll No: 24023C04061) | Government Polytechnic College, Khirsadoh (Affiliated to RGPV, Bhopal)
+      </div>
+      <div class="footer-meta" data-i18n="footerLine3">
+        Academic G2C &amp; G2G e-Governance Prototype inspired by MPOnline &amp; e-District Madhya Pradesh | Offline-Ready LocalStorage Architecture
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Up Application Form & Digital Receipt Modal -->
+  <div class="modal-backdrop" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="applyModalTitle" data-i18n="modalApplyTitle">Citizen Service Application</h3>
+        <button type="button" class="modal-close" id="closeApplyModal" aria-label="Close application modal">&times;</button>
+      </div>
+      <div class="modal-body" id="applyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Up QR-Verified Digital Certificate Preview Modal -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="certModalTitle" data-i18n="modalCertTitle">Official Digital Certificate Preview</h3>
+        <button type="button" class="modal-close" id="closeCertModal" aria-label="Close certificate preview">&times;</button>
+      </div>
+      <div class="modal-body" id="certModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Accessible Live Toast Feedback -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+</body>
+</html>

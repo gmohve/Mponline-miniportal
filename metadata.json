@@ -1,0 +1,6 @@
+{
+  "name": "MPOnline — Citizen e-Governance Portal (G2C Prototype)",
+  "description": "Self-contained Government-to-Citizen (G2C) e-Governance portal prototype for Madhya Pradesh with bilingual English/Hindi support, GIGW accessibility, live application tracking, digital receipts, and kiosk officer panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
