@@ -349,7 +349,7 @@ html.high-contrast .utility-standalone {
   align-items: center;
   gap: 14px;
   min-width: 0;
-  flex: 1 1 300px;
+  flex: 1 1 260px;
 }
 
 .emblem-box {
@@ -365,12 +365,17 @@ html.high-contrast .utility-standalone {
   padding: 4px;
 }
 
+.brand-text {
+  min-width: 0;
+}
+
 .brand-text h1 {
   margin: 0;
   font-size: clamp(1.125rem, 2.2vw, 1.5rem);
   font-weight: 800;
   color: var(--navy);
   line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .brand-text p {
@@ -378,6 +383,7 @@ html.high-contrast .utility-standalone {
   font-size: 0.875rem;
   color: var(--text-muted);
   font-weight: 500;
+  overflow-wrap: break-word;
 }
 
 .header-seal {
@@ -574,6 +580,11 @@ main {
   gap: 12px;
   border-bottom: 2px solid var(--border);
   padding-bottom: 12px;
+}
+
+.section-header > div {
+  min-width: 0;
+  flex: 1 1 240px;
 }
 
 .section-header h2 {
@@ -774,6 +785,7 @@ html.high-contrast .meta-val {
   border: 1px solid transparent;
   font-weight: 700;
   font-size: 0.9375rem;
+  line-height: 1.25;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -781,7 +793,9 @@ html.high-contrast .meta-val {
   gap: 8px;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
   text-decoration: none;
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
+  max-width: 100%;
 }
 
 .btn:active {
@@ -865,6 +879,7 @@ html.high-contrast .btn-outline {
   padding: 20px;
   box-shadow: var(--shadow);
   margin-bottom: 20px;
+  min-width: 0;
 }
 
 .two-col-split {
@@ -876,18 +891,19 @@ html.high-contrast .btn-outline {
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 .form-grid.single-col {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .form-group.full {
@@ -917,6 +933,8 @@ textarea {
   background: var(--white);
   color: var(--text);
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 html.high-contrast input,
@@ -943,7 +961,7 @@ textarea {
 
 .doc-checklist {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -952,6 +970,7 @@ textarea {
   align-items: center;
   gap: 10px;
   min-height: 44px;
+  min-width: 0;
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -960,6 +979,7 @@ textarea {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
+  overflow-wrap: break-word;
 }
 
 .check-item input[type="checkbox"] {
@@ -1009,6 +1029,9 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -1158,7 +1181,9 @@ html.high-contrast .step-node.current .step-num {
   font-size: 0.8125rem;
   font-weight: 700;
   border: 1px solid transparent;
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.3;
+  max-width: 100%;
 }
 
 .status-approved {
@@ -1187,13 +1212,18 @@ html.high-contrast .step-node.current .step-num {
 
 .details-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   padding: 14px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   margin-top: 14px;
+}
+
+.detail-cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .detail-cell span {
@@ -1206,6 +1236,7 @@ html.high-contrast .step-node.current .step-num {
 .detail-cell strong {
   font-size: 0.95rem;
   color: var(--navy);
+  overflow-wrap: anywhere;
 }
 
 html.high-contrast .detail-cell strong {
@@ -1255,6 +1286,8 @@ html.high-contrast .spinner-row {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -1562,9 +1595,11 @@ tr:hover td {
   width: 100%;
   max-width: 700px;
   max-height: 92vh;
-  overflow-y: auto;
+  max-height: 92dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   animation: modalSlideUp 0.22s var(--ease-out);
 }
 
@@ -1587,9 +1622,7 @@ tr:hover td {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  flex-shrink: 0;
 }
 
 html.high-contrast .modal-header {
@@ -1600,11 +1633,14 @@ html.high-contrast .modal-header {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .modal-close {
   min-width: 44px;
   min-height: 44px;
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #FFFFFF;
@@ -1626,6 +1662,10 @@ html.high-contrast .modal-close:hover {
 
 .modal-body {
   padding: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
 }
 
 .service-banner {
@@ -1637,8 +1677,18 @@ html.high-contrast .modal-close:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 8px 14px;
   margin-bottom: 16px;
+}
+
+.service-banner > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.banner-fee {
+  text-align: right;
+  flex-shrink: 0;
 }
 
 .receipt-box {
@@ -1646,21 +1696,34 @@ html.high-contrast .modal-close:hover {
   border-radius: 8px;
   padding: 18px;
   background: var(--white);
+  min-width: 0;
 }
 
 .receipt-head {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 16px;
   border-bottom: 2px solid var(--navy);
   padding-bottom: 12px;
   margin-bottom: 14px;
 }
 
+.receipt-head > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.receipt-id-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+
 .receipt-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   min-width: 0;
   margin-bottom: 14px;
 }
@@ -1673,6 +1736,10 @@ html.high-contrast .modal-close:hover {
   color: var(--text);
   text-align: left;
   font-size: 0.9rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: top;
 }
 
 .receipt-table th {
@@ -1690,6 +1757,8 @@ html.high-contrast .receipt-table th {
   padding: 22px;
   background: var(--white);
   border-radius: 6px;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 html.high-contrast .cert-frame {
@@ -1707,6 +1776,7 @@ html.high-contrast .cert-frame {
   margin: 6px 0 2px;
   font-size: 1.25rem;
   color: var(--navy);
+  overflow-wrap: break-word;
 }
 
 html.high-contrast .cert-title h4 {
@@ -1724,12 +1794,26 @@ html.high-contrast .cert-title h4 {
   border-top: 1px dashed var(--border);
 }
 
+.cert-qr-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cert-sign-block {
+  text-align: right;
+  min-width: 0;
+}
+
 .qr-box {
   background: #FFFFFF;
   padding: 6px;
   border: 1px solid var(--border);
   border-radius: 6px;
   display: inline-flex;
+  flex-shrink: 0;
 }
 
 .modal-actions {
@@ -1737,6 +1821,10 @@ html.high-contrast .cert-title h4 {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 16px;
+}
+
+.modal-actions .btn-wide {
+  flex: 1 1 220px;
 }
 
 /* ==========================================================================
@@ -1856,6 +1944,75 @@ html.high-contrast .footer-academic {
   .bar-row {
     grid-template-columns: 95px 1fr 36px;
   }
+  .modal-backdrop {
+    padding: 8px;
+    align-items: flex-end;
+  }
+  .modal-dialog {
+    max-height: 94vh;
+    max-height: 94dvh;
+    border-radius: 10px;
+  }
+  .modal-header {
+    padding: 12px 14px;
+  }
+  .modal-body {
+    padding: 14px;
+  }
+  .receipt-box,
+  .cert-frame {
+    padding: 12px;
+  }
+  .receipt-id-block,
+  .banner-fee,
+  .cert-sign-block {
+    text-align: left;
+  }
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .modal-actions .btn,
+  .modal-actions .btn-wide {
+    width: 100%;
+    flex: none;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .receipt-table,
+  .receipt-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .receipt-table tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .receipt-table th,
+  .receipt-table td {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+  .receipt-table th {
+    padding: 6px 10px 3px;
+    font-size: 0.78rem;
+  }
+  .receipt-table td {
+    padding: 4px 10px 8px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .vault-profile-grid .details-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 @media (max-width: 420px) {
@@ -1863,6 +2020,9 @@ html.high-contrast .footer-academic {
   .details-grid,
   .smart-grid {
     grid-template-columns: 1fr;
+  }
+  .panel-card {
+    padding: 14px;
   }
 }
 
@@ -1880,11 +2040,14 @@ html.high-contrast .footer-academic {
     padding: 0 !important;
     overflow: visible !important;
   }
-  .print-active .modal-dialog {
+  .print-active .modal-dialog,
+  .print-active .modal-body {
     box-shadow: none !important;
     border: 0 !important;
     max-height: none !important;
     max-width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
     animation: none !important;
   }
   .print-active .modal-header,

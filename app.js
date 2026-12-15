@@ -446,7 +446,7 @@
       toastVaultLinked: "Samagra Vault profile linked for auto-fill!",
       toastGrvSubmitted: "CM Helpline 181 ticket filed:",
       footerLine1: "Submitted as E-Governance Mini Project | Diploma in Computer Science & Engineering (CSE — 5th Semester)",
-      footerLine2: "Developed by: Girish Mohve (Roll No: 24023C04017) & Tusharika Amrawanshi (Roll No: 24023C04061) | Government Polytechnic College, Khirsadoh (Affiliated to RGPV, Bhopal)",
+      footerLine2: "Developed by: Girish Mohve (Roll No: 24023C04017) | Government Polytechnic College, Khirsadoh (Affiliated to RGPV, Bhopal)",
       footerLine3: "Academic G2C & G2G e-Governance Prototype inspired by MPOnline & e-District Madhya Pradesh | Offline-Ready LocalStorage Architecture"
     },
     hi: {
@@ -646,7 +646,7 @@
       toastVaultLinked: "ऑटो-फ़िल के लिए समग्र वॉल्ट प्रोफ़ाइल लिंक हो गई!",
       toastGrvSubmitted: "सीएम हेल्पलाइन 181 टिकट दर्ज हुआ:",
       footerLine1: "Submitted as E-Governance Mini Project | Diploma in Computer Science & Engineering (CSE — 5th Semester)",
-      footerLine2: "Developed by: Girish Mohve (Roll No: 24023C04017) & Tusharika Amrawanshi (Roll No: 24023C04061) | Government Polytechnic College, Khirsadoh (Affiliated to RGPV, Bhopal)",
+      footerLine2: "Developed by: Girish Mohve (Roll No: 24023C04017) | Government Polytechnic College, Khirsadoh (Affiliated to RGPV, Bhopal)",
       footerLine3: "Academic G2C & G2G e-Governance Prototype inspired by MPOnline & e-District Madhya Pradesh | Offline-Ready LocalStorage Architecture"
     }
   };
@@ -1210,7 +1210,7 @@
           <strong style="color:var(--navy); font-size:1.05rem;">${escapeHtml(title)}</strong>
           <div class="mono muted-meta">${escapeHtml(svc.code)} &middot; ${svc.sla} ${escapeHtml(t("daysUnit"))}</div>
         </div>
-        <div style="text-align:right;">
+        <div class="banner-fee">
           <div class="muted-meta" style="font-size:0.75rem;">${escapeHtml(t("feeLabel"))}</div>
           <strong style="color:var(--saffron); font-size:1.15rem;" class="tabular">${escapeHtml(feeText)}</strong>
         </div>
@@ -1265,7 +1265,7 @@
         </div>
 
         <div class="modal-actions">
-          <button type="submit" class="btn btn-primary" style="flex:1 1 240px;">${escapeHtml(t("submitAppBtn"))}</button>
+          <button type="submit" class="btn btn-primary btn-wide">${escapeHtml(t("submitAppBtn"))}</button>
           <button type="button" class="btn btn-outline" id="cancelApplyBtn">${escapeHtml(t("cancelBtn"))}</button>
         </div>
       </form>
@@ -1288,6 +1288,7 @@
     document.getElementById("applicationForm").addEventListener("submit", handleApplicationSubmit);
 
     document.getElementById("applyModal").classList.add("open");
+    body.scrollTop = 0;
     document.getElementById("appFullName").focus();
   }
 
@@ -1408,7 +1409,7 @@
             <div style="font-size:0.78rem; font-weight:700; color:var(--saffron); text-transform:uppercase;">${escapeHtml(t("receiptSubtitle"))}</div>
             <h4 style="margin:2px 0 0; font-size:1.15rem; color:var(--navy);">${escapeHtml(t("receiptTitle"))}</h4>
           </div>
-          <div style="text-align:right;">
+          <div class="receipt-id-block">
             <div class="muted-meta" style="font-size:0.75rem;">Application ID</div>
             <div class="mono" style="font-size:1.15rem; font-weight:800; color:var(--navy);">${escapeHtml(record.id)}</div>
           </div>
@@ -1440,6 +1441,7 @@
         <button type="button" class="btn btn-outline" id="closeReceiptBtn">${escapeHtml(t("closeBtn"))}</button>
       </div>
     `;
+    body.scrollTop = 0;
 
     document.getElementById("copyAppIdBtn").addEventListener("click", () => copyText(record.id));
     document.getElementById("printReceiptBtn").addEventListener("click", () => {
@@ -1661,14 +1663,14 @@
         </table>
 
         <div class="cert-footer">
-          <div style="display:flex; align-items:center; gap:12px;">
+          <div class="cert-qr-block">
             <div class="qr-box">${qrSvg}</div>
             <div class="muted-meta" style="font-size:0.78rem;">
               <strong style="color:var(--navy);">Scan QR to Verify</strong><br/>
               <span class="mono">${escapeHtml(hash)}</span>
             </div>
           </div>
-          <div style="text-align:right;">
+          <div class="cert-sign-block">
             <div style="font-size:0.875rem; font-weight:800; color:var(--green);">&#10003; Digitally Signed &amp; Sealed</div>
             <div style="font-size:0.85rem; font-weight:700; color:var(--navy);">Tehsildar / Issuing Authority</div>
             <div class="muted-meta" style="font-size:0.78rem;">District ${escapeHtml(record.district)}, Govt. of M.P.</div>
@@ -1689,6 +1691,7 @@
     });
     document.getElementById("closeCertBtn2").addEventListener("click", closeCertModal);
     document.getElementById("certModal").classList.add("open");
+    body.scrollTop = 0;
   }
 
   function closeCertModal() {
